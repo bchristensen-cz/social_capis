@@ -38,8 +38,8 @@ class TikTokClient:
         user: dict[str, str] = {}
         if c.email_hash:
             user["email"] = c.email_hash
-        if c.phone_hash:
-            user["phone"] = c.phone_hash
+        if c.phone_e164_hash:
+            user["phone"] = c.phone_e164_hash
         return {
             "event": c.event_name,
             "event_time": c.epoch_seconds(),
@@ -54,7 +54,9 @@ class TikTokClient:
 
     def _build_body(self, batch: Sequence[Conversion]) -> dict:
         body: dict = {
-            "event_source": "crm",
+            # Must match the type of the event set in TIKTOK_PIXEL_CODE: on a mismatch
+            # TikTok returns code 0 but drops the events.
+            "event_source": "offline",
             "event_source_id": self._pixel,
             "data": [self._build_event(c) for c in batch],
         }

@@ -30,14 +30,14 @@ def test_tiktok_success_payload_shape(sample_conversion):
     assert results[0].event_id == event_id(sample_conversion.order_id, "tiktok")
 
     body = captured["body"]
-    assert body["event_source"] == "crm"
+    assert body["event_source"] == "offline"
     assert body["event_source_id"] == "PIXEL"
     assert body["test_event_code"] == "TEST123"
     event = body["data"][0]
     assert event["event"] == "Purchase"
     assert event["event_time"] == sample_conversion.epoch_seconds()
     assert event["user"]["email"] == sample_conversion.email_hash
-    assert event["user"]["phone"] == sample_conversion.phone_hash
+    assert event["user"]["phone"] == sample_conversion.phone_e164_hash
     assert event["properties"]["value"] == 42.50
     assert event["properties"]["order_id"] == "A00123456"
     assert captured["headers"].get("Access-Token") == "TOKEN"
@@ -73,7 +73,7 @@ def test_tiktok_omits_empty_user_fields(sample_conversion):
 
     responses.add_callback(responses.POST, ENDPOINT, callback=handler, content_type="application/json")
 
-    row = replace(sample_conversion, phone_hash="")
+    row = replace(sample_conversion, phone_e164_hash="")
     client = TikTokClient("T", "P")
     client.send([row])
 

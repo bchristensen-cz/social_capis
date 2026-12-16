@@ -4,7 +4,7 @@ $ts    = [int][double]::Parse((Get-Date -UFormat %s))
 $probe = "tiktok-probe-$ts"
 
 $body = @{
-    event_source    = "crm"
+    event_source    = "offline"
     event_source_id = $pixel
     data = @(@{
         event      = "Purchase"

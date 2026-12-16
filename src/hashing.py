@@ -59,6 +59,12 @@ def hash_phone(value: str | None, default_region: str = DEFAULT_PHONE_REGION) ->
     return sha256_hex(normalized) if normalized else ""
 
 
+def hash_phone_e164(value: str | None, default_region: str = DEFAULT_PHONE_REGION) -> str:
+    """Hash of E.164 *with* the '+', as TikTok requires (Meta/Snap want digits only)."""
+    normalized = normalize_phone(value, default_region)
+    return sha256_hex(f"+{normalized}") if normalized else ""
+
+
 def ensure_email_hash(value: str | None) -> str:
     if is_sha256_hex(value):
         return value.lower()

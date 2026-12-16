@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 from google.cloud import bigquery
 
-from .hashing import ensure_email_hash, ensure_phone_hash
+from .hashing import ensure_email_hash, ensure_phone_hash, hash_phone_e164
 from .models import Conversion
 from .observability import get_logger
 
@@ -108,6 +108,7 @@ def _row_to_conversion(row) -> Conversion:
         value=float(row["transaction_value"] or 0),
         currency=str(row["currency"] or "USD"),
         order_id=str(row["transaction_id"]),
+        phone_e164_hash=hash_phone_e164(row["phone_raw"]),
     )
 
 

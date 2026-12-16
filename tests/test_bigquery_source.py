@@ -32,6 +32,7 @@ def test_row_to_conversion_maps_user_schema_and_hashes_raw():
     assert c.currency == "USD"
     assert c.email_hash == sha256_hex("jane@example.com")
     assert c.phone_hash == sha256_hex("18015550100")
+    assert c.phone_e164_hash == sha256_hex("+18015550100")
     assert c.event_time.tzinfo is not None
 
 

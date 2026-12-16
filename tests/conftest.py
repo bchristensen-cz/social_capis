@@ -18,6 +18,7 @@ def sample_conversion() -> Conversion:
         value=42.50,
         currency="USD",
         order_id="A00123456",
+        phone_e164_hash=sha256_hex("+15551234567"),
     )
 
 

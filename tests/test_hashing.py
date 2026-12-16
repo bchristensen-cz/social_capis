@@ -4,6 +4,7 @@ from src.hashing import (
     event_id,
     hash_email,
     hash_phone,
+    hash_phone_e164,
     is_sha256_hex,
     is_valid_email,
     normalize_email,
@@ -55,6 +56,12 @@ def test_hash_email_empty_for_invalid():
 
 def test_hash_phone_matches_normalized():
     assert hash_phone("+1 801-555-0100") == sha256_hex("18015550100")
+
+
+def test_hash_phone_e164_matches_tiktok_docs_example():
+    expected = "9f7ec22d72092cd3c0b58726ed9c2d91b92e51a3f29837508fb2948bb22dd2fd"
+    assert hash_phone_e164("(+1)2133734253") == expected
+    assert hash_phone_e164("garbage") == ""
 
 
 def test_hash_phone_empty_for_invalid():

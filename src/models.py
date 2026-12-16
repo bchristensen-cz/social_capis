@@ -14,6 +14,7 @@ class Conversion:
     value: float
     currency: str
     order_id: str
+    phone_e164_hash: str = ""  # hashed with the leading '+'; TikTok only
 
     def epoch_seconds(self) -> int:
         return int(self.event_time.timestamp())
